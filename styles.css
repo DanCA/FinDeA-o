@@ -20,8 +20,15 @@
   padding: 0;
 }
 
+html {
+  width: 100%;
+  height: 100%;
+}
+
 body {
+  width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
   color: var(--text);
   font-family: 'DM Sans', sans-serif;
@@ -56,6 +63,8 @@ button {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
 }
 
+/* CONTENEDOR PRINCIPAL */
+
 .presentation {
   position: relative;
   display: flex;
@@ -63,9 +72,14 @@ button {
   width: 100%;
   max-width: 1200px;
   height: 100vh;
-  min-height: 620px;
+  height: 100dvh;
+  min-height: 0;
   margin: auto;
-  padding: 34px 7%;
+
+  padding-top: max(20px, env(safe-area-inset-top));
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  padding-left: max(5%, env(safe-area-inset-left));
+  padding-right: max(5%, env(safe-area-inset-right));
 }
 
 .top-line,
@@ -73,15 +87,19 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-shrink: 0;
   color: var(--muted);
   font-size: 10px;
   letter-spacing: 2px;
   font-weight: 600;
 }
 
+/* PROGRESO */
+
 .progress-track {
   width: 100%;
   height: 2px;
+  flex-shrink: 0;
   margin-top: 18px;
   background: rgba(189, 100, 139, .13);
 }
@@ -186,6 +204,7 @@ button {
   display: none;
   flex: 1;
   min-height: 0;
+  height: 100%;
 }
 
 .slides-container.active {
@@ -199,13 +218,26 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 30px 10%;
+
+  padding:
+    clamp(20px, 4vh, 45px)
+    clamp(15px, 7vw, 90px);
+
   text-align: center;
   opacity: 0;
   pointer-events: none;
   transform: translateY(25px);
   transition: opacity .65s ease, transform .65s ease;
-  overflow: hidden;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.slide::-webkit-scrollbar {
+  display: none;
 }
 
 .slide.active {
@@ -216,7 +248,7 @@ button {
 
 .slide-number {
   position: absolute;
-  top: 9%;
+  top: 5%;
   right: 5%;
   color: rgba(189, 100, 139, .6);
   font-size: 11px;
@@ -229,9 +261,11 @@ button {
   position: relative;
   display: grid;
   place-items: center;
-  width: 150px;
-  height: 150px;
-  margin-bottom: 35px;
+
+  width: clamp(75px, 13vw, 150px);
+  height: clamp(75px, 13vw, 150px);
+
+  margin-bottom: clamp(15px, 3vh, 35px);
   flex-shrink: 0;
 }
 
@@ -265,7 +299,7 @@ button {
 
 .symbol {
   color: var(--pink-400);
-  font-size: 58px;
+  font-size: clamp(35px, 5vw, 58px);
   animation: float 4s ease-in-out infinite;
   text-shadow: 0 8px 25px rgba(217, 135, 168, .2);
 }
@@ -274,16 +308,24 @@ button {
 
 .message {
   width: 100%;
-  max-width: 680px;
+  max-width: min(720px, 100%);
   margin-top: 0;
+
   font-family: 'Playfair Display', serif;
-  font-size: clamp(22px, 3vw, 34px);
-  line-height: 1.7;
+
+  font-size: clamp(
+    17px,
+    min(3vw, 2.7vh),
+    32px
+  );
+
+  line-height: 1.6;
   font-weight: 400;
   color: var(--pink-700);
   text-align: center;
   white-space: pre-line;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+  padding: 0 5px;
 }
 
 /* PARTÍCULAS */
@@ -303,8 +345,9 @@ button {
   display: none;
   justify-content: center;
   align-items: center;
-  gap: 25px;
-  margin: 10px 0 22px;
+  flex-shrink: 0;
+  gap: clamp(10px, 3vw, 25px);
+  margin: 8px 0 12px;
 }
 
 .navigation.active {
@@ -314,8 +357,10 @@ button {
 .nav-button {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+
+  width: clamp(32px, 4vw, 38px);
+  height: clamp(32px, 4vw, 38px);
+
   border: 1px solid rgba(189, 100, 139, .3);
   border-radius: 50%;
   background: rgba(255, 255, 255, .25);
@@ -337,7 +382,7 @@ button {
 .dots {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: clamp(4px, 1vw, 8px);
 }
 
 .dot {
@@ -419,68 +464,65 @@ button {
   }
 }
 
-/* RESPONSIVE */
+/* =========================================
+   CELULARES
+========================================= */
 
 @media (max-width: 700px) {
+
   .presentation {
-    min-height: 550px;
-    padding: 24px 7%;
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
   }
 
   .top-line,
   .bottom-line {
-    font-size: 8px;
-    letter-spacing: 1.3px;
+    font-size: clamp(7px, 2vw, 9px);
+    letter-spacing: 1px;
   }
 
-  .intro-screen,
-  .outro-screen {
-    padding: 12% 8%;
-  }
-
-  .intro-screen h1,
-  .outro-screen h1 {
-    font-size: clamp(44px, 12vw, 65px);
-  }
-
-  .intro-decoration,
-  .outro-heart {
-    top: 17%;
-    right: 8%;
-    font-size: 100px;
-    opacity: .5;
+  .progress-track {
+    margin-top: 12px;
   }
 
   .slide {
-    padding: 25px 5%;
+    padding: 20px 8px;
+    justify-content: center;
   }
 
   .slide-number {
-    top: 5%;
+    top: 3%;
     right: 3%;
+    font-size: 9px;
   }
 
   .ornament {
-    width: 115px;
-    height: 115px;
-    margin-bottom: 28px;
+    width: clamp(65px, 18vw, 105px);
+    height: clamp(65px, 18vw, 105px);
+    margin-bottom: clamp(15px, 3vh, 25px);
   }
 
   .symbol {
-    font-size: 46px;
+    font-size: clamp(32px, 10vw, 45px);
   }
 
   .message {
-    font-size: clamp(20px, 5.5vw, 27px);
-    line-height: 1.65;
+    max-width: 100%;
+
+    font-size: clamp(
+      17px,
+      min(4.6vw, 2.5vh),
+      24px
+    );
+
+    line-height: 1.55;
+    padding: 0 5px;
   }
 
   .navigation {
-    gap: 15px;
-  }
-
-  .dots {
-    gap: 6px;
+    margin: 8px 0 10px;
   }
 
   .dot {
@@ -489,22 +531,97 @@ button {
   }
 
   .dot.active {
-    width: 15px;
+    width: 14px;
+  }
+
+  .intro-screen,
+  .outro-screen {
+    padding: 10% 7%;
+    padding-bottom: max(30px, env(safe-area-inset-bottom));
+  }
+
+  .intro-screen h1,
+  .outro-screen h1 {
+    font-size: clamp(38px, 10vw, 58px);
+  }
+
+  .intro-copy,
+  .outro-copy {
+    font-size: 13px;
+    max-width: 90%;
+  }
+
+  .intro-decoration,
+  .outro-heart {
+    font-size: clamp(75px, 20vw, 110px);
+    top: 15%;
+    right: 7%;
+    opacity: .5;
   }
 }
 
-@media (max-height: 700px) {
+/* =========================================
+   CELULARES PEQUEÑOS O PANTALLAS BAJAS
+========================================= */
+
+@media (max-width: 380px), (max-height: 650px) {
+
+  .presentation {
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .top-line,
+  .bottom-line {
+    font-size: 7px;
+  }
+
+  .progress-track {
+    margin-top: 8px;
+  }
+
+  .slide {
+    padding: 12px 5px;
+  }
+
   .ornament {
-    width: 100px;
-    height: 100px;
-    margin-bottom: 18px;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 12px;
   }
 
   .symbol {
-    font-size: 42px;
+    font-size: 30px;
   }
 
   .message {
-    font-size: clamp(20px, 2.7vw, 29px);
+    font-size: clamp(16px, 4.2vw, 19px);
+    line-height: 1.45;
+  }
+
+  .navigation {
+    margin: 5px 0 7px;
+  }
+
+  .nav-button {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* =========================================
+   PANTALLAS GRANDES
+========================================= */
+
+@media (min-width: 701px) and (min-height: 850px) {
+
+  .slide {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  .message {
+    font-size: clamp(25px, 2.5vw, 34px);
+    line-height: 1.7;
   }
 }
